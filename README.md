@@ -1,5 +1,7 @@
 # fmi-chatbot-assistant
 
+[![CI](https://github.com/michaela03/fmi-chatbot-assistant-ir/actions/workflows/ci.yml/badge.svg)](https://github.com/michaela03/fmi-chatbot-assistant-ir/actions/workflows/ci.yml)
+
 An intelligent administrative assistant for the Faculty of Mathematics and Informatics (FMI) and Sofia University "St. Kliment Ohridski", powered by Two-Way Hybrid Retrieval-Augmented Generation (Hybrid RAG): **Okapi BM25 + FAISS Dense Embeddings + Reciprocal Rank Fusion (RRF) + Cross-Encoder Re-ranking + Grounded LLM Generation**.
 
 Developed for the Information Retrieval (IR) course at FMI, Sofia University.
@@ -23,6 +25,7 @@ fmi-chatbot-assistant/
 │   └── .gitkeep
 ├── src/
 │   ├── __init__.py
+│   ├── config.py                  # Centralized paths and environment settings
 │   ├── parser.py                  # Hierarchical legal PDF parser (Ch/Sec/Art/Para)
 │   ├── build_index.py             # Pipeline script to build & persist BM25 + FAISS
 │   ├── retriever.py               # BM25 + FAISS + Reciprocal Rank Fusion (RRF)
@@ -101,4 +104,17 @@ docker compose --profile indexing run --rm build-index
 GitHub Actions (`.github/workflows/ci.yml`) runs automatically on every Pull Request and push to `main`:
 - `lint-and-test`: `ruff` linting, syntax check, `pytest`, and CLI smoke checks.
 - `docker-build`: verifies that the `Dockerfile` builds cleanly.
+
+## Developer Shortcuts (`Makefile`)
+
+```bash
+make lint          # Run ruff checks
+make format        # Auto-format code with ruff
+make test          # Run pytest suite
+make index         # Build BM25 and FAISS indexes
+make eval          # Run IR benchmark
+make run           # Launch Streamlit locally
+make docker-up     # Build and start via Docker Compose
+```
+
 
