@@ -22,7 +22,9 @@ def ndcg_at_k(retrieved_ids: list[str], relevant_ids: set[str], k: int = 5) -> f
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Run quantitative IR benchmark (Recall@3, MRR, NDCG@5) across 4 pipeline configs."
+        description=(
+            "Run quantitative IR benchmark (Recall@3, MRR, NDCG@5) across 4 pipeline configs."
+        )
     )
     parser.add_argument(
         "--ground-truth",

@@ -33,6 +33,7 @@ def test_ground_truth_template_is_valid_json() -> None:
 
 def test_src_modules_import_cleanly() -> None:
     import src.build_index
+    import src.config
     import src.evaluate
     import src.generator
     import src.parser
@@ -40,6 +41,7 @@ def test_src_modules_import_cleanly() -> None:
     import src.reranker
     import src.retriever
 
+    assert hasattr(src.config, "PROJECT_ROOT")
     assert hasattr(src.parser, "chunk_by_articles")
     assert hasattr(src.retriever, "reciprocal_rank_fusion")
     assert hasattr(src.reranker, "CrossEncoderReranker")

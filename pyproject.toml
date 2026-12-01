@@ -1,0 +1,19 @@
+[project]
+name = "fmi-chatbot-assistant"
+version = "0.1.0"
+description = "Hybrid RAG administrative assistant for FMI and Sofia University regulations"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-v"
