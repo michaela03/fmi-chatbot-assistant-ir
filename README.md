@@ -81,3 +81,24 @@ streamlit run src/app.py
 ```bash
 pytest
 ```
+
+## Docker
+
+Build and start the Streamlit app with Docker Compose:
+```bash
+docker compose up --build
+```
+
+The application will be available at `http://localhost:8501`.
+
+To build the BM25 and FAISS indexes inside Docker:
+```bash
+docker compose --profile indexing run --rm build-index
+```
+
+## CI/CD
+
+GitHub Actions (`.github/workflows/ci.yml`) runs automatically on every Pull Request and push to `main`:
+- `lint-and-test`: `ruff` linting, syntax check, `pytest`, and CLI smoke checks.
+- `docker-build`: verifies that the `Dockerfile` builds cleanly.
+

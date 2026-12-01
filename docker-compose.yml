@@ -1,0 +1,28 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: fmi-chatbot-assistant
+    ports:
+      - "8501:8501"
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - ./data:/app/data
+      - ./src:/app/src
+    restart: unless-stopped
+
+  build-index:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    profiles: ["indexing"]
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - ./data:/app/data
+      - ./src:/app/src
+    command: ["python", "src/build_index.py", "--input-dir", "data/raw_regulations", "--output-dir", "data/processed"]
