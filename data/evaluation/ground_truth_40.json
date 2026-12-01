@@ -1,0 +1,20 @@
+[
+  {
+    "id": 1,
+    "question": "Колко изпита мога да влача за записване в трети курс?",
+    "category": "записване_семестър",
+    "target_article": "Чл. 42",
+    "expected_chunk_id": "PODSU_Art_42_Para_2",
+    "relevant_chunk_ids": ["PODSU_Art_42_Para_1", "PODSU_Art_42_Para_2"],
+    "ground_truth_summary": "Студентът може да запише по-горен курс с до два невзети изпита от предходната учебна година."
+  },
+  {
+    "id": 2,
+    "question": "Какво следва при незаверен семестър по дисциплина?",
+    "category": "заверки",
+    "target_article": "Чл. 18",
+    "expected_chunk_id": "PODSU_Art_18_Para_3",
+    "relevant_chunk_ids": ["PODSU_Art_18_Para_3"],
+    "ground_truth_summary": "Студент с незаверен семестър губи право на явяване на изпитната сесия по съответната дисциплина."
+  }
+]
