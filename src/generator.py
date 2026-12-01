@@ -1,7 +1,4 @@
-"""Grounded LLM answer generation with mandatory statutory citations.
-
-Track implementation in Issue #10 ([T10]).
-"""
+"""Grounded LLM response generation with statutory citations."""
 
 from __future__ import annotations
 
@@ -19,14 +16,8 @@ SYSTEM_PROMPT = (
 
 
 class GroundedGenerator:
-    """Generates strictly grounded answers with statutory citations."""
-
     def __init__(self, model_name: str = "gpt-4o-mini") -> None:
         self.model_name = model_name
-        # TODO(#10): Load OPENAI_API_KEY via python-dotenv and initialize LLM client.
 
     def generate(self, query: str, chunks: list[dict[str, Any]]) -> dict[str, Any]:
-        """Return {'answer': str, 'citations': list[str], 'used_chunks': list[dict]}."""
-        # TODO(#10): Format top-3 chunks as context, invoke LLM with SYSTEM_PROMPT,
-        #            and extract statutory citations.
-        raise NotImplementedError("TODO(#10): Implement GroundedGenerator.generate")
+        raise NotImplementedError

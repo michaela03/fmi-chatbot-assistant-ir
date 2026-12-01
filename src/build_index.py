@@ -1,7 +1,4 @@
-"""CLI pipeline to parse regulation PDFs and build BM25 + FAISS indexes.
-
-Track implementation in Issue #5 ([T05]).
-"""
+"""CLI pipeline to parse regulation PDFs and build BM25 and FAISS indexes."""
 
 from __future__ import annotations
 
@@ -37,11 +34,8 @@ def parse_args() -> argparse.Namespace:
 
 
 def main() -> None:
-    args = parse_args()
-    # TODO(#5): Scan args.input_dir for PDFs, parse chunks via src/parser.py,
-    #           save chunks_metadata.json, build BM25Okapi -> bm25.pkl,
-    #           and build FAISS IndexFlatIP -> faiss.index.
-    raise NotImplementedError(f"TODO(#5): Implement index building pipeline for {args.input_dir}")
+    parse_args()
+    raise NotImplementedError
 
 
 if __name__ == "__main__":

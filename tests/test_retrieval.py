@@ -1,7 +1,4 @@
-"""Starter smoke tests verifying repository scaffolding and module imports.
-
-Add module-specific unit tests as you implement Issues #3, #5, #6, #7, #9, #10, and #13.
-"""
+"""Starter smoke tests for project structure and module imports."""
 
 from __future__ import annotations
 

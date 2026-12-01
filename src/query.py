@@ -1,7 +1,4 @@
-"""CLI tool to test retrieval and grounded generation on university regulations.
-
-Track implementation in Issue #8 ([T08]).
-"""
+"""CLI tool for testing queries and retrieval."""
 
 from __future__ import annotations
 
@@ -33,9 +30,8 @@ def parse_args() -> argparse.Namespace:
 
 
 def main() -> None:
-    args = parse_args()
-    # TODO(#8): Connect retriever, reranker, and optional generator based on args.mode.
-    raise NotImplementedError(f"TODO(#8): Implement CLI query runner for mode='{args.mode}'")
+    parse_args()
+    raise NotImplementedError
 
 
 if __name__ == "__main__":

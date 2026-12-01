@@ -1,7 +1,4 @@
-"""Quantitative IR benchmark comparing BM25, Dense FAISS, Hybrid RRF, and Cross-Encoder Rerank.
-
-Track implementation in Issue #13 ([T13]).
-"""
+"""Quantitative IR benchmark (Recall@3, MRR, NDCG@5)."""
 
 from __future__ import annotations
 
@@ -12,21 +9,15 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
 
 def recall_at_k(retrieved_ids: list[str], relevant_ids: set[str], k: int = 3) -> float:
-    """Compute Recall@k (hit rate in top-k retrieved chunks)."""
-    # TODO(#13): Implement Recall@3.
-    raise NotImplementedError("TODO(#13): Implement recall_at_k")
+    raise NotImplementedError
 
 
 def reciprocal_rank(retrieved_ids: list[str], relevant_ids: set[str]) -> float:
-    """Compute Reciprocal Rank for MRR."""
-    # TODO(#13): Implement Reciprocal Rank.
-    raise NotImplementedError("TODO(#13): Implement reciprocal_rank")
+    raise NotImplementedError
 
 
 def ndcg_at_k(retrieved_ids: list[str], relevant_ids: set[str], k: int = 5) -> float:
-    """Compute NDCG@k."""
-    # TODO(#13): Implement multi-grade NDCG@5.
-    raise NotImplementedError("TODO(#13): Implement ndcg_at_k")
+    raise NotImplementedError
 
 
 def parse_args() -> argparse.Namespace:
@@ -55,10 +46,8 @@ def parse_args() -> argparse.Namespace:
 
 
 def main() -> None:
-    args = parse_args()
-    # TODO(#13): Run all 4 configurations (BM25, Dense FAISS, Hybrid RRF, Full Pipeline),
-    #            print an ASCII comparison table, and export results to args.output_csv.
-    raise NotImplementedError(f"TODO(#13): Implement evaluation benchmark using {args.ground_truth}")
+    parse_args()
+    raise NotImplementedError
 
 
 if __name__ == "__main__":
