@@ -131,7 +131,20 @@ fmi-chatbot-assistant-ir/
    Place official Sofia University / FMI regulation PDFs (`PODSU.pdf`, `PUDSU.pdf`, `STIPENDII.pdf`, `OBSHTEZHITIYA.pdf`) into `data/raw_regulations/`.
 
 ---
+```
+## Corpus Catalog
 
+Official Sofia University "St. Kliment Ohridski" and FMI regulations stored in `data/raw_regulations/`:
+
+| Document ID / File | Official Title | Version / Adoption Date | Source URL |
+| :--- | :--- | :--- | :--- |
+| `PODSU.pdf` | Правилник за образователните дейности в СУ „Св. Климент Охридски“ | Adopted 21.06.2017, amended 28.04.2021 | [uni-sofia.bg](https://www.uni-sofia.bg/index.php/bul/content/download/136363/1004643/version/8/file/PRAVILNIK_education-28.04.2021.pdf) |
+| `PUDSU.pdf` | Правилник за устройството и дейността на СУ „Св. Климент Охридски“ | *[попълни дата/версия от стр. 1]* | *[постави линка]* |
+| `STIPENDII.pdf` | Правила за отпускане на стипендии | *[попълни дата/версия от стр. 1]* | *[постави линка]* |
+| `OBSHTEZHITIYA.pdf` | Правилник за ползване на студентските общежития | *[попълни дата/версия от стр. 1]* | *[постави линка]* |
+| `ECTS_KREDITI.pdf` | Процедура за присъждане и трансфер на кредити (ECTS) | *[попълни дата/версия от стр. 1]* | *[постави линка]* |
+
+```
 ## Usage & Developer Commands
 
 You can use the `Makefile` shortcuts or invoke scripts directly:
