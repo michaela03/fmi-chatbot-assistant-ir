@@ -28,7 +28,7 @@ def parse_args() -> argparse.Namespace:
         "--embedding-model",
         type=str,
         default="sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
-        help="SentenceTransformer model name for dense embeddings.",
+        help="SentenceTransformer model name for dense embeddings .",
     )
     return parser.parse_args()
 
@@ -40,3 +40,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+ 
