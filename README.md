@@ -2,119 +2,202 @@
 
 [![CI](https://github.com/michaela03/fmi-chatbot-assistant-ir/actions/workflows/ci.yml/badge.svg)](https://github.com/michaela03/fmi-chatbot-assistant-ir/actions/workflows/ci.yml)
 
-An intelligent administrative assistant for the Faculty of Mathematics and Informatics (FMI) and Sofia University "St. Kliment Ohridski", powered by Two-Way Hybrid Retrieval-Augmented Generation (Hybrid RAG): **Okapi BM25 + FAISS Dense Embeddings + Reciprocal Rank Fusion (RRF) + Cross-Encoder Re-ranking + Grounded LLM Generation**.
+An administrative AI assistant for the Faculty of Mathematics and Informatics (FMI) and Sofia University "St. Kliment Ohridski", built for the Information Retrieval (IR) course.
 
-Developed for the Information Retrieval (IR) course at FMI, Sofia University.
+It uses a **Two-Way Hybrid Retrieval-Augmented Generation (Hybrid RAG)** pipeline over official university regulations (PODSU, PUDSU, scholarship rules, student housing regulations):
+
+```text
+PDF Regulations
+  -> Hierarchical Legal Parser (Document -> Chapter -> Section -> Article -> Paragraph)
+  -> Dual-Channel Retrieval:
+       [1] Sparse Lexical Search (Okapi BM25)
+       [2] Dense Semantic Search (SentenceTransformers + FAISS)
+  -> Reciprocal Rank Fusion (RRF) -> Top-10 candidates
+  -> Second-Stage Cross-Encoder Re-ranking -> Top-3 provisions
+  -> Grounded LLM Generation with Mandatory Statutory Citations
+  -> Streamlit Web UI
+```
+
+---
+
+## Project Board & Team Onboarding
+
+If you are joining this repository to work on a task, follow this workflow:
+
+- **Kanban Board:** [FMI Chatbot Assistant (IR) Project](https://github.com/users/michaela03/projects/9)
+- **All Issues:** [GitHub Issues](https://github.com/michaela03/fmi-chatbot-assistant-ir/issues)
+- **Milestones:** [Project Phases](https://github.com/michaela03/fmi-chatbot-assistant-ir/milestones)
+
+### How to Pick Up & Deliver a Ticket
+
+1. **Pick a ticket:** Open the **Unassigned Queue** or **Kanban Board** view in the GitHub Project, assign yourself to a ticket from `Ready` (or `Backlog` once dependencies are met), and move it to `In Progress`.
+2. **Sync `main` and create a feature branch:**
+   ```bash
+   git checkout main
+   git pull origin main
+   git checkout -b feat/t03-legal-parser
+   ```
+   Use prefixes matching the task: `feat/`, `fix/`, `data/`, `test/`, `docs/`, `chore/`.
+3. **Implement and verify locally:**
+   ```bash
+   make lint
+   make test
+   ```
+4. **Commit using Conventional Commits:**
+   ```bash
+   git commit -m "feat: implement hierarchical article parser (#3)"
+   ```
+   Examples: `feat:`, `fix:`, `test:`, `docs:`, `chore:`.
+5. **Open a Pull Request into `main`:**
+   - Fill out the PR template and include `Closes #<issue_number>` in the description.
+   - Move the board card to `In Review`.
+   - `main` is protected: both GitHub Actions checks (`lint-and-test` and `docker-build`) and **1 teammate approval** are required before merging.
+
+---
 
 ## Project Structure
 
 ```text
-fmi-chatbot-assistant/
-├── .env.example
-├── .gitignore
-├── README.md
-├── requirements.txt
+fmi-chatbot-assistant-ir/
+├── .github/
+│   ├── pull_request_template.md
+│   └── workflows/
+│       └── ci.yml                 # Automated ruff, pytest, CLI, and Docker build checks
 ├── data/
 │   ├── raw_regulations/           # Source PDFs (PODSU, PUDSU, scholarships, housing)
 │   │   └── .gitkeep
-│   ├── processed/                 # Generated indexes and metadata
+│   ├── processed/                 # Local generated indexes (gitignored)
 │   │   └── .gitkeep
 │   └── evaluation/
-│       └── ground_truth_40.json   # 40 annotated benchmark test cases
-├── presentation/
+│       └── ground_truth_40.json   # 40 annotated benchmark queries
+├── presentation/                  # Final IR course slides, charts, and demo screenshots
 │   └── .gitkeep
 ├── src/
 │   ├── __init__.py
 │   ├── config.py                  # Centralized paths and environment settings
 │   ├── parser.py                  # Hierarchical legal PDF parser (Ch/Sec/Art/Para)
-│   ├── build_index.py             # Pipeline script to build & persist BM25 + FAISS
+│   ├── build_index.py             # CLI pipeline to build & persist BM25 + FAISS
 │   ├── retriever.py               # BM25 + FAISS + Reciprocal Rank Fusion (RRF)
-│   ├── reranker.py                # Cross-Encoder neural re-ranking
-│   ├── generator.py               # Grounded LLM response generation with strict citation
+│   ├── reranker.py                # Cross-Encoder second-stage re-ranking
+│   ├── generator.py               # Grounded LLM generation with strict citations
 │   ├── evaluate.py                # Quantitative IR benchmark (Recall@3, MRR, NDCG@5)
-│   ├── query.py                   # CLI tool to test queries and retrieval
+│   ├── query.py                   # CLI tool to test queries and retrieval modes
 │   └── app.py                     # Streamlit web application
-└── tests/
-    ├── __init__.py
-    └── test_retrieval.py          # Unit & smoke tests for parsers and indexers
+├── tests/
+│   ├── __init__.py
+│   └── test_retrieval.py          # Automated unit and smoke tests
+├── .dockerignore
+├── .env.example
+├── .gitignore
+├── .pre-commit-config.yaml
+├── Dockerfile
+├── LICENSE
+├── Makefile
+├── pyproject.toml
+├── README.md
+└── requirements.txt
 ```
 
-## Setup
+---
 
-1. **Create and activate a virtual environment:**
+## Local Setup
+
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/michaela03/fmi-chatbot-assistant-ir.git
+   cd fmi-chatbot-assistant-ir
+   ```
+
+2. **Create and activate a virtual environment (Python 3.10+ recommended):**
    ```bash
    python3 -m venv venv
    source venv/bin/activate
-   pip install --upgrade pip
-   pip install -r requirements.txt
+   make install
    ```
 
-2. **Configure environment variables:**
+3. **Configure environment variables:**
    ```bash
    cp .env.example .env
-   # Edit .env and add your OPENAI_API_KEY
+   ```
+   Open `.env` and set your `OPENAI_API_KEY` (never commit `.env`).
+
+4. **(Optional) Install pre-commit hooks** to run `ruff` and file checks automatically before each commit:
+   ```bash
+   pip install pre-commit
+   pre-commit install
    ```
 
-3. **Add source regulation PDFs:**
-   Place official Sofia University / FMI regulation PDFs (e.g., `PODSU.pdf`, `PUDSU.pdf`, scholarship and dormitory rules) into `data/raw_regulations/`.
+5. **Add regulation PDFs:**
+   Place official Sofia University / FMI regulation PDFs (`PODSU.pdf`, `PUDSU.pdf`, `STIPENDII.pdf`, `OBSHTEZHITIYA.pdf`) into `data/raw_regulations/`.
 
-## Usage
+---
 
-### 1. Build BM25 and FAISS Indexes
+## Usage & Developer Commands
+
+You can use the `Makefile` shortcuts or invoke scripts directly:
+
+```bash
+make lint          # Run ruff linter
+make format        # Auto-format code with ruff
+make test          # Run pytest suite
+make index         # Build BM25 and FAISS indexes (src/build_index.py)
+make eval          # Run 4-stage IR benchmark (src/evaluate.py)
+make run           # Launch Streamlit web app locally
+```
+
+Direct CLI examples:
 ```bash
 python src/build_index.py --input-dir data/raw_regulations --output-dir data/processed
-```
-
-### 2. Query from CLI
-```bash
 python src/query.py "Колко изпита мога да влача за записване в трети курс?" --mode full
-```
-
-### 3. Run Quantitative IR Evaluation
-```bash
 python src/evaluate.py --ground-truth data/evaluation/ground_truth_40.json --index-dir data/processed
-```
-
-### 4. Launch Streamlit Web Application
-```bash
 streamlit run src/app.py
 ```
 
-### 5. Run Tests
-```bash
-pytest
-```
+---
 
 ## Docker
 
-Build and start the Streamlit app with Docker Compose:
+Build and start the Streamlit web application:
 ```bash
-docker compose up --build
+make docker-up
+# or: docker compose up --build
+```
+The app will be available at `http://localhost:8501`.
+
+Build BM25 and FAISS indexes inside Docker:
+```bash
+make docker-index
+# or: docker compose --profile indexing run --rm build-index
 ```
 
-The application will be available at `http://localhost:8501`.
-
-To build the BM25 and FAISS indexes inside Docker:
+Stop containers:
 ```bash
-docker compose --profile indexing run --rm build-index
+make docker-down
 ```
 
-## CI/CD
+---
+
+## CI/CD & Branch Protection
 
 GitHub Actions (`.github/workflows/ci.yml`) runs automatically on every Pull Request and push to `main`:
-- `lint-and-test`: `ruff` linting, syntax check, `pytest`, and CLI smoke checks.
-- `docker-build`: verifies that the `Dockerfile` builds cleanly.
+- **`lint-and-test`:** `ruff check`, `py_compile`, `pytest`, and CLI `--help` smoke checks.
+- **`docker-build`:** verifies that the `Dockerfile` builds cleanly.
 
-## Developer Shortcuts (`Makefile`)
+---
 
-```bash
-make lint          # Run ruff checks
-make format        # Auto-format code with ruff
-make test          # Run pytest suite
-make index         # Build BM25 and FAISS indexes
-make eval          # Run IR benchmark
-make run           # Launch Streamlit locally
-make docker-up     # Build and start via Docker Compose
-```
+## Quantitative IR Benchmark (Target Metrics)
 
+Final evaluation results over `data/evaluation/ground_truth_40.json` will be recorded here upon completing Issue #13:
 
+| Configuration | Recall@3 | MRR | NDCG@5 |
+| :--- | :---: | :---: | :---: |
+| 1. BM25 Baseline | TBD | TBD | TBD |
+| 2. Dense FAISS Baseline | TBD | TBD | TBD |
+| 3. Hybrid RAG (BM25 + FAISS + RRF) | TBD | TBD | TBD |
+| 4. Full Pipeline (Hybrid + Cross-Encoder) | TBD | TBD | TBD |
+
+---
+
+## License
+
+Licensed under the [MIT License](LICENSE).
