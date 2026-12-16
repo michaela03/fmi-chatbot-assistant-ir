@@ -1,4 +1,6 @@
 
+"""Dual-channel retrieval (BM25 + Dense FAISS) and Reciprocal Rank Fusion."""
+
 from __future__ import annotations
 
 import json
@@ -123,3 +125,11 @@ class DenseFAISSRetriever:
             results.append(item)
 
         return results
+
+
+def reciprocal_rank_fusion(
+    bm25_ranks: list[dict[str, Any]],
+    dense_ranks: list[dict[str, Any]],
+    k: int = 60,
+) -> list[dict[str, Any]]:
+    raise NotImplementedError
