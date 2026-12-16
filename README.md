@@ -196,7 +196,59 @@ GitHub Actions (`.github/workflows/ci.yml`) runs automatically on every Pull Req
 - **`lint-and-test`:** `ruff check`, `py_compile`, `pytest`, and CLI `--help` smoke checks.
 - **`docker-build`:** verifies that the `Dockerfile` builds cleanly.
 
----
+
+## Index Statistics (Issue #5)
+
+### Source Documents
+
+The index is built from 5 PDF documents:
+
+- `ECTS_KREDITI`
+- `OBSHTEZHITIYA`
+- `PODSU`
+- `PUDSU`
+- `STIPENDII`
+
+### Chunking Statistics
+
+| Metric | Value |
+| :--- | ---: |
+| Total Chunks | 939 |
+| Empty Chunks | 0 |
+| Average Chunk Length (chars) | 318.1 |
+| Maximum Chunk Length (chars) | 4,329 |
+| Average Chunk Length (tokens) | 28.7 |
+| Maximum Chunk Length (tokens) | 534 |
+
+### Embedding & Vector Index Configuration
+
+| Parameter | Value |
+| :--- | :--- |
+| Embedding Model | `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` |
+| Vector Dimension | 384 |
+| Index Type | `faiss.IndexFlatIP` |
+| Similarity Metric | Inner Product |
+| Vector Normalization | L2 |
+
+### Index Performance
+
+| Metric | Value |
+| :--- | ---: |
+| Index Build Time | 67.58 s |
+| Non-empty Chunks | 100% |
+
+### Summary
+
+The indexing pipeline successfully processed all 5 source PDF
+documents, generating 939 non-empty chunks.
+
+The system uses a multilingual sentence-transformer model to
+generate 384-dimensional embeddings, stored in a FAISS index
+with L2 normalization for cosine similarity-based retrieval.
+
+The index was successfully built in **67.58 seconds**, with
+zero empty chunks detected.
+
 
 ## Quantitative IR Benchmark (Target Metrics)
 
