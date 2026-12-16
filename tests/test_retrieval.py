@@ -92,9 +92,7 @@ def test_ground_truth_40_schema() -> None:
 
     available_pdfs = {p.name for p in raw_dir.glob("*.pdf")}
     assert available_pdfs, "Expected regulation PDFs in data/raw_regulations/"
-    assert docs_seen == available_pdfs, (
-        f"Uncovered PDFs: {available_pdfs - docs_seen}"
-    )
+    assert docs_seen == available_pdfs, f"Uncovered PDFs: {available_pdfs - docs_seen}"
 
 
 def test_src_modules_import_cleanly() -> None:
