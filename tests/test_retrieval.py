@@ -11,6 +11,7 @@ import pytest
 from src.query import format_chunk_entry, validate_index_files
 from src.query import main as query_main
 from src.query import parse_args as parse_query_args
+from src.reranker import CrossEncoderReranker
 from src.retriever import HybridRetriever, reciprocal_rank_fusion
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
@@ -363,3 +364,53 @@ def test_query_format_chunk_entry_truncation_and_full_text() -> None:
 
     full = format_chunk_entry(chunk, full_text=True)
     assert long_content in full
+
+
+def test_cross_encoder_reranker_sorts_and_preserves_provenance() -> None:
+    class StubCrossEncoder:
+        def __init__(self) -> None:
+            self.received_pairs: list[tuple[str, str]] = []
+
+        def predict(self, pairs: list[tuple[str, str]]) -> list[float]:
+            self.received_pairs = pairs
+            return [0.15, 0.92, 0.45, 0.88]
+
+    stub = StubCrossEncoder()
+    candidates = [
+        {"chunk_id": "C0", "content": "text 0", "rrf_score": 0.032, "bm25_rank": 1},
+        {"chunk_id": "C1", "content": "text 1", "rrf_score": 0.025, "bm25_rank": 3},
+        {"chunk_id": "C2", "content": "text 2", "rrf_score": 0.020, "bm25_rank": 4},
+        {"chunk_id": "C3", "content": "text 3", "rrf_score": 0.015, "bm25_rank": 5},
+    ]
+
+    reranker = CrossEncoderReranker(model=stub)
+    top_3 = reranker.rerank("Колко изпита мога да влача?", candidates, top_k=3)
+
+    assert len(stub.received_pairs) == 4
+    assert [c["chunk_id"] for c in top_3] == ["C1", "C3", "C2"]
+    assert [c["rank"] for c in top_3] == [1, 2, 3]
+    assert top_3[0]["rerank_score"] == pytest.approx(0.92)
+    assert top_3[0]["score"] == pytest.approx(0.92)
+    assert top_3[0]["bm25_rank"] == 3
+    assert "rerank_score" not in candidates[0]
+
+
+def test_cross_encoder_reranker_edge_cases() -> None:
+    class StubCrossEncoder:
+        def predict(self, pairs: list[tuple[str, str]]) -> list[float]:
+            return [0.7 for _ in pairs]
+
+    reranker = CrossEncoderReranker(model=StubCrossEncoder(), max_length=512)
+
+    assert reranker.rerank("въпрос", [], top_k=3) == []
+    assert reranker.rerank("   ", [{"chunk_id": "C0", "content": "abc"}], top_k=3) == []
+    assert reranker.rerank("въпрос", [{"chunk_id": "C0", "content": "abc"}], top_k=0) == []
+
+    long_chunk = {"chunk_id": "LONG_1", "content": "дума " * 1000}
+    res = reranker.rerank("въпрос", [long_chunk], top_k=3)
+    assert len(res) == 1
+    assert res[0]["chunk_id"] == "LONG_1"
+    assert res[0]["rank"] == 1
+
+    with pytest.raises(ValueError, match="max_length"):
+        CrossEncoderReranker(max_length=0)
