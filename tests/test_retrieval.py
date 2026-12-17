@@ -8,6 +8,12 @@ from typing import Any
 
 import pytest
 
+from src.app import (
+    EXAMPLE_QUESTIONS,
+    build_retrieval_only_answer,
+    format_answer_with_badges,
+    get_index_status,
+)
 from src.generator import (
     NO_INFO_RESPONSE,
     SYSTEM_PROMPT,
@@ -511,3 +517,39 @@ def test_grounded_generator_api_key_and_error_handling() -> None:
     chunks = [{"chunk_id": "C1", "doc_name": "PODSU", "article": "Чл. 1", "content": "Текст"}]
     with pytest.raises(RuntimeError, match="TimeoutError"):
         failing_gen.generate("Въпрос?", chunks)
+
+
+def test_app_ui_helpers_and_examples(tmp_path: Path) -> None:
+    assert len(EXAMPLE_QUESTIONS) >= 4
+
+    empty_status = get_index_status(tmp_path)
+    assert empty_status == {
+        "bm25.pkl": False,
+        "faiss.index": False,
+        "chunks_metadata.json": False,
+    }
+
+    (tmp_path / "bm25.pkl").write_bytes(b"stub")
+    partial_status = get_index_status(tmp_path)
+    assert partial_status["bm25.pkl"] is True
+    assert partial_status["faiss.index"] is False
+
+    sample_answer = "Отговор [PODSU, Чл. 57, ал. 2] и <script>alert(1)</script>."
+    html_out = format_answer_with_badges(sample_answer)
+    assert "<span " in html_out
+    assert "[PODSU, Чл. 57, ал. 2]" in html_out
+    assert "<script>" not in html_out
+
+    fallback_text, citations = build_retrieval_only_answer(
+        [
+            {
+                "chunk_id": "PODSU_Art_57_Para_2",
+                "doc_name": "PODSU",
+                "article": "Чл. 57",
+                "paragraph": "2",
+                "content": "Текст на разпоредбата.",
+            }
+        ]
+    )
+    assert "[PODSU, Чл. 57, ал. 2]" in fallback_text
+    assert citations == ["[PODSU, Чл. 57, ал. 2]"]
