@@ -5,7 +5,7 @@ services:
       dockerfile: Dockerfile
     container_name: fmi-chatbot-assistant
     ports:
-      - "8501:8501"
+      - "8000:8000"
     env_file:
       - path: .env
         required: false

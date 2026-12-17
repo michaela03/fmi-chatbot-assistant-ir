@@ -23,3 +23,10 @@ data/processed/chunks_metadata.json
 .idea/
 .vscode/
 *.swp
+
+# Frontend dependencies & build
+frontend/node_modules/
+frontend/dist/
+
+# Local demo video recordings
+presentation/*.mp4
