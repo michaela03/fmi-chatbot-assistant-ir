@@ -29,7 +29,7 @@ EMBEDDING_MODEL_NAME = os.getenv(
 )
 RERANKER_MODEL_NAME = os.getenv(
     "RERANKER_MODEL_NAME",
-    "cross-encoder/ms-marco-MiniLM-L-6-v2",
+    "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
 )
 LLM_MODEL = os.getenv("LLM_MODEL", "gpt-4o-mini")
 
