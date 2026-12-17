@@ -8,6 +8,14 @@ from typing import Any
 
 import pytest
 
+from src.generator import (
+    NO_INFO_RESPONSE,
+    SYSTEM_PROMPT,
+    GroundedGenerator,
+    extract_citations,
+    format_citation_label,
+    format_context_chunks,
+)
 from src.query import format_chunk_entry, validate_index_files
 from src.query import main as query_main
 from src.query import parse_args as parse_query_args
@@ -414,3 +422,92 @@ def test_cross_encoder_reranker_edge_cases() -> None:
 
     with pytest.raises(ValueError, match="max_length"):
         CrossEncoderReranker(max_length=0)
+
+
+def test_generator_context_and_citation_formatting() -> None:
+    chunks = [
+        {
+            "chunk_id": "PODSU_Art_57_Para_2",
+            "doc_name": "PODSU",
+            "chapter": "Глава девета",
+            "section": "",
+            "article": "Чл. 57",
+            "paragraph": "2",
+            "content": "Студентът записва незаверения семестър за следващата учебна година.",
+        }
+    ]
+
+    assert format_citation_label(chunks[0]) == "[PODSU, Чл. 57, ал. 2]"
+    formatted = format_context_chunks(chunks)
+    assert "Източник 1 | PODSU | Глава девета | Чл. 57 | ал. 2" in formatted
+    assert "Цитат: [PODSU, Чл. 57, ал. 2]" in formatted
+    assert "записва незаверения семестър" in formatted
+
+    inline = extract_citations(
+        "При незаверен семестър се прекъсва [PODSU, Чл. 57, ал. 2] ([PODSU, Чл. 57, ал. 2]).",
+        chunks,
+    )
+    assert inline == ["[PODSU, Чл. 57, ал. 2]"]
+
+    fallback = extract_citations("Отговор без квадратни скоби.", chunks)
+    assert fallback == ["[PODSU, Чл. 57, ал. 2]"]
+
+
+def test_grounded_generator_in_domain_and_abstention() -> None:
+    class MockResponse:
+        def __init__(self, content: str) -> None:
+            self.content = content
+
+    class MockLLM:
+        def __init__(self, reply: str) -> None:
+            self.reply = reply
+            self.last_messages: list[tuple[str, str]] = []
+
+        def invoke(self, messages: list[tuple[str, str]]) -> MockResponse:
+            self.last_messages = messages
+            return MockResponse(self.reply)
+
+    chunks = [
+        {
+            "chunk_id": "PODSU_Art_57_Para_2",
+            "doc_name": "PODSU",
+            "article": "Чл. 57",
+            "paragraph": "2",
+            "content": "Студентът записва незаверения семестър за следващата учебна година.",
+        }
+    ]
+
+    in_domain_llm = MockLLM(
+        "Студентът прекъсва и записва незаверения семестър [PODSU, Чл. 57, ал. 2]."
+    )
+    gen = GroundedGenerator(llm=in_domain_llm)
+    res = gen.generate("Какво следва при незаверен семестър?", chunks)
+
+    assert in_domain_llm.last_messages[0] == ("system", SYSTEM_PROMPT)
+    assert "PODSU" in in_domain_llm.last_messages[1][1]
+    assert res["citations"] == ["[PODSU, Чл. 57, ал. 2]"]
+    assert res["used_chunks"] == chunks
+
+    abstention_llm = MockLLM(NO_INFO_RESPONSE)
+    abstain_gen = GroundedGenerator(llm=abstention_llm)
+    abstain_res = abstain_gen.generate("Колко струва кафето в стола?", chunks)
+    assert abstain_res["answer"] == NO_INFO_RESPONSE
+    assert abstain_res["citations"] == []
+
+    empty_res = gen.generate("Въпрос без контекст?", [])
+    assert empty_res == {"answer": NO_INFO_RESPONSE, "citations": [], "used_chunks": []}
+
+
+def test_grounded_generator_api_key_and_error_handling() -> None:
+    missing_key_gen = GroundedGenerator(api_key="your_openai_api_key_here")
+    with pytest.raises(RuntimeError, match="OPENAI_API_KEY"):
+        _ = missing_key_gen.llm
+
+    class FailingLLM:
+        def invoke(self, messages: list[tuple[str, str]]) -> Any:
+            raise TimeoutError("request timed out")
+
+    failing_gen = GroundedGenerator(llm=FailingLLM())
+    chunks = [{"chunk_id": "C1", "doc_name": "PODSU", "article": "Чл. 1", "content": "Текст"}]
+    with pytest.raises(RuntimeError, match="TimeoutError"):
+        failing_gen.generate("Въпрос?", chunks)
