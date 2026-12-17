@@ -1,4 +1,4 @@
-.PHONY: install lint format test index eval run docker-up docker-down docker-index
+.PHONY: install frontend-install frontend-build frontend-dev lint format test index eval run docker-up docker-down docker-index
 
 PYTHON ?= python3
 PIP ?= pip
@@ -6,6 +6,15 @@ PIP ?= pip
 install:
 	$(PIP) install --upgrade pip
 	$(PIP) install -r requirements.txt
+
+frontend-install:
+	npm --prefix frontend ci
+
+frontend-build:
+	npm --prefix frontend run build
+
+frontend-dev:
+	npm --prefix frontend run dev
 
 lint:
 	ruff check src tests
@@ -23,7 +32,7 @@ eval:
 	$(PYTHON) src/evaluate.py
 
 run:
-	streamlit run src/app.py
+	uvicorn src.api:app --reload --port 8000
 
 docker-up:
 	docker compose up --build

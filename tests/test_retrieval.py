@@ -8,12 +8,8 @@ from typing import Any
 
 import pytest
 
-from src.app import (
-    EXAMPLE_QUESTIONS,
-    build_retrieval_only_answer,
-    format_answer_with_badges,
-    get_index_status,
-)
+from src.api import _build_retrieval_only_response, _serialize_chunk
+from src.api import app as api_app
 from src.generator import (
     NO_INFO_RESPONSE,
     SYSTEM_PROMPT,
@@ -519,37 +515,38 @@ def test_grounded_generator_api_key_and_error_handling() -> None:
         failing_gen.generate("Въпрос?", chunks)
 
 
-def test_app_ui_helpers_and_examples(tmp_path: Path) -> None:
-    assert len(EXAMPLE_QUESTIONS) >= 4
+def test_api_status_and_helpers() -> None:
+    from fastapi.testclient import TestClient
 
-    empty_status = get_index_status(tmp_path)
-    assert empty_status == {
-        "bm25.pkl": False,
-        "faiss.index": False,
-        "chunks_metadata.json": False,
+    client = TestClient(api_app)
+    response = client.get("/api/status")
+    assert response.status_code == 200
+    payload = response.json()
+    assert "indexes_ready" in payload
+    assert "models" in payload
+    assert "documents" in payload
+
+    empty_resp = client.post("/api/chat", json={"query": "   "})
+    assert empty_resp.status_code == 400
+
+    chunk = {
+        "chunk_id": "PODSU_Art_57_Para_2",
+        "doc_name": "PODSU",
+        "chapter": "Глава девета",
+        "section": "",
+        "article": "Чл. 57",
+        "paragraph": "2",
+        "content": "Текст на разпоредбата.",
+        "rank": 1,
+        "bm25_rank": 10,
+        "dense_rank": 18,
+        "rrf_score": 0.0271,
+        "rerank_score": -0.9556,
     }
+    serialized = _serialize_chunk(chunk)
+    assert serialized.citation_label == "[PODSU, Чл. 57, ал. 2]"
+    assert serialized.paragraph == "ал. 2"
 
-    (tmp_path / "bm25.pkl").write_bytes(b"stub")
-    partial_status = get_index_status(tmp_path)
-    assert partial_status["bm25.pkl"] is True
-    assert partial_status["faiss.index"] is False
-
-    sample_answer = "Отговор [PODSU, Чл. 57, ал. 2] и <script>alert(1)</script>."
-    html_out = format_answer_with_badges(sample_answer)
-    assert "<span " in html_out
-    assert "[PODSU, Чл. 57, ал. 2]" in html_out
-    assert "<script>" not in html_out
-
-    fallback_text, citations = build_retrieval_only_answer(
-        [
-            {
-                "chunk_id": "PODSU_Art_57_Para_2",
-                "doc_name": "PODSU",
-                "article": "Чл. 57",
-                "paragraph": "2",
-                "content": "Текст на разпоредбата.",
-            }
-        ]
-    )
-    assert "[PODSU, Чл. 57, ал. 2]" in fallback_text
+    answer, citations = _build_retrieval_only_response([chunk])
+    assert "[PODSU, Чл. 57, ал. 2]" in answer
     assert citations == ["[PODSU, Чл. 57, ал. 2]"]
