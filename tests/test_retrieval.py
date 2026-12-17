@@ -8,6 +8,9 @@ from typing import Any
 
 import pytest
 
+from src.query import format_chunk_entry, validate_index_files
+from src.query import main as query_main
+from src.query import parse_args as parse_query_args
 from src.retriever import HybridRetriever, reciprocal_rank_fusion
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
@@ -313,3 +316,50 @@ def test_hybrid_retriever_merges_channels_with_provenance() -> None:
             dense_retriever=dense_stub,  # type: ignore[arg-type]
             top_n_per_channel=0,
         )
+
+
+def test_query_cli_arg_parsing_and_missing_index_handling(
+    tmp_path: Path,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    args = parse_query_args(
+        ["Колко изпита мога да влача?", "--mode", "hybrid", "--top-k", "5", "--full-text"]
+    )
+    assert args.mode == "hybrid"
+    assert args.top_k == 5
+    assert args.full_text is True
+
+    with pytest.raises(FileNotFoundError, match="build_index.py"):
+        validate_index_files(tmp_path, "hybrid")
+
+    exit_code = query_main(["тест", "--mode", "bm25", "--index-dir", str(tmp_path)])
+    captured = capsys.readouterr()
+    assert exit_code == 1
+    assert "Missing index file" in captured.err
+
+
+def test_query_format_chunk_entry_truncation_and_full_text() -> None:
+    long_content = "А" * 400
+    chunk = {
+        "rank": 1,
+        "chunk_id": "PODSU_Art_42_Para_2",
+        "doc_name": "PODSU",
+        "chapter": "Глава трета",
+        "article": "Чл. 42",
+        "paragraph": "2",
+        "score": 0.0325,
+        "bm25_rank": 2,
+        "dense_rank": 1,
+        "rrf_score": 0.0325,
+        "content": long_content,
+    }
+
+    truncated = format_chunk_entry(chunk, full_text=False)
+    assert "PODSU_Art_42_Para_2" in truncated
+    assert "PODSU | Глава трета | Чл. 42 | ал. 2" in truncated
+    assert "bm25_rank=2" in truncated
+    assert "dense_rank=1" in truncated
+    assert "..." in truncated
+
+    full = format_chunk_entry(chunk, full_text=True)
+    assert long_content in full
