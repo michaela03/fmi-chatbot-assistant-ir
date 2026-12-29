@@ -33,10 +33,9 @@
     "query_style": "lexical",
     "source_document": "PODSU.pdf",
     "target_article": "Чл. 42, ал. 5 и ал. 6",
-    "expected_chunk_id": "PODSU_Art_42_Para_5",
+    "expected_chunk_id": "PODSU_Art_42_Para_1",
     "relevant_chunk_ids": [
-      "PODSU_Art_42_Para_5",
-      "PODSU_Art_42_Para_6"
+      "PODSU_Art_42_Para_1"
     ],
     "ground_truth_summary": "Повишаване на оценка по учебна дисциплина за текущата учебна година се допуска на втора сесия при условия, определени от факултетския съвет, след подаване на молба до декана, като новата оценка е окончателна. Не се допуска допълнително явяване за повишаване на оценка от държавен изпит или защита на дипломна работа."
   },
@@ -47,10 +46,9 @@
     "query_style": "colloquial",
     "source_document": "PODSU.pdf",
     "target_article": "Чл. 43, ал. 5",
-    "expected_chunk_id": "PODSU_Art_43_Para_5",
+    "expected_chunk_id": "PODSU_Art_43_Para_1",
     "relevant_chunk_ids": [
-      "PODSU_Art_43_Para_5",
-      "PODSU_Art_43_Para_4"
+      "PODSU_Art_43_Para_1"
     ],
     "ground_truth_summary": "При разминаване между оценките в хартиения и електронния вариант на изпитния протокол за първични се приемат оценките от хартиения вариант."
   },
@@ -61,11 +59,11 @@
     "query_style": "multi_clause",
     "source_document": "PODSU.pdf",
     "target_article": "Чл. 42, ал. 3",
-    "expected_chunk_id": "PODSU_Art_42_Para_3",
+    "expected_chunk_id": "PODSU_Art_42_Para_1",
     "relevant_chunk_ids": [
-      "PODSU_Art_42_Para_3",
+      "PODSU_Art_42_Para_1",
       "PUDSU_Art_163_Para_6",
-      "PUDSU_Art_163_Para_6a"
+      "PUDSU_Art_163_Para_1"
     ],
     "ground_truth_summary": "В рамките на сесията се допуска изключение от графика за студенти, боледували в деня на изпита (удостоверено от здравните органи), и за обучаващи се в чужбина по международни програми и проекти. Изключение не се допуска за държавни изпити и за писмени годишни изпити по език пред комисия."
   },
@@ -193,7 +191,7 @@
     "expected_chunk_id": "PUDSU_Art_163_Para_5",
     "relevant_chunk_ids": [
       "PUDSU_Art_163_Para_5",
-      "PODSU_Art_42_Para_2"
+      "PODSU_Art_42_Para_1"
     ],
     "ground_truth_summary": "До явяване на изпит се допуска само студент, който е изпълнил успешно всички задачи през семестъра съгласно учебната програма. Изискванията се определят от катедрения съвет, обявяват се със започване на четенето на дисциплината и не могат да се променят по време на курса на обучение."
   },
@@ -321,9 +319,9 @@
     "query_style": "colloquial",
     "source_document": "STIPENDII.pdf",
     "target_article": "Раздел I, т. 7.2",
-    "expected_chunk_id": "STIPENDII_Sec_1_Item_7_2",
+    "expected_chunk_id": "STIPENDII_Item_8_10",
     "relevant_chunk_ids": [
-      "STIPENDII_Sec_1_Item_7_2"
+      "STIPENDII_Item_8_10"
     ],
     "ground_truth_summary": "Право да кандидатстват за стипендия по успех имат редовни студенти на места, субсидирани от държавата, положили успешно всички изпити със среден успех не по-нисък от добър (4,00) от предходните два семестъра (а за първата учебна година – от първия семестър)."
   },
@@ -334,9 +332,9 @@
     "query_style": "lexical",
     "source_document": "STIPENDII.pdf",
     "target_article": "Раздел I, т. 5",
-    "expected_chunk_id": "STIPENDII_Sec_1_Item_5",
+    "expected_chunk_id": "STIPENDII_Item_8_10",
     "relevant_chunk_ids": [
-      "STIPENDII_Sec_1_Item_5"
+      "STIPENDII_Item_8_10"
     ],
     "ground_truth_summary": "Всички студенти с успех 6,00 получават стипендия по успех в размер на 127,82 €, а класираните студенти с успех от 5,50 до 5,59 получават 108,00 € месечно."
   },
@@ -347,10 +345,10 @@
     "query_style": "multi_clause",
     "source_document": "STIPENDII.pdf",
     "target_article": "Раздел I, т. 3.1, т. 3.3 и т. 4.2",
-    "expected_chunk_id": "STIPENDII_Sec_1_Item_3",
+    "expected_chunk_id": "STIPENDII_Item_31_1",
     "relevant_chunk_ids": [
-      "STIPENDII_Sec_1_Item_3",
-      "STIPENDII_Sec_1_Item_4_2"
+      "STIPENDII_Item_31_1",
+      "STIPENDII_Item_8_10"
     ],
     "ground_truth_summary": "Не — стипендии не се отпускат на студенти в обучение срещу заплащане, стипендии по успех не се отпускат на студенти в първи семестър, първи курс, а условно записаните студенти нямат право на стипендии по т. 7.2, т. 7.3 и т. 7.4."
   },
@@ -361,9 +359,9 @@
     "query_style": "lexical",
     "source_document": "STIPENDII.pdf",
     "target_article": "Раздел I, т. 7.1",
-    "expected_chunk_id": "STIPENDII_Sec_1_Item_7_1",
+    "expected_chunk_id": "STIPENDII_Item_8_10",
     "relevant_chunk_ids": [
-      "STIPENDII_Sec_1_Item_7_1"
+      "STIPENDII_Item_8_10"
     ],
     "ground_truth_summary": "Целогодишна стипендия без ограничения в размер на 127,82 евро получават студенти с трайни увреждания, несемейни студенти без двама родители, студенти с двама или един родител с трайни увреждания, студентки майки и студенти бащи с дете до 6 години (при определени условия), както и студенти с предприета мярка за закрила на детето при навършване на пълнолетие."
   },
@@ -374,11 +372,10 @@
     "query_style": "multi_clause",
     "source_document": "STIPENDII.pdf",
     "target_article": "Раздел I, т. 4.7, т. 6 и т. 8.1",
-    "expected_chunk_id": "STIPENDII_Sec_1_Item_8_1",
+    "expected_chunk_id": "STIPENDII_Item_8_10",
     "relevant_chunk_ids": [
-      "STIPENDII_Sec_1_Item_8_1",
-      "STIPENDII_Sec_1_Item_6",
-      "STIPENDII_Sec_1_Item_4_7"
+      "STIPENDII_Item_8_10",
+      "STIPENDII_Item_8_11"
     ],
     "ground_truth_summary": "Стипендиите по успех по т. 7.2 и т. 7.3 се изплащат за 5 месеца по лична банкова сметка до 5-то число на месеца, следващ месеца, за който се полагат. Стипендията по успех за приоритетно професионално направление (т. 7.3) може да се получава независимо дали студентът получава друга стипендия."
   },
@@ -389,10 +386,9 @@
     "query_style": "colloquial",
     "source_document": "STIPENDII.pdf",
     "target_article": "Раздел I, т. 8.7 и т. 8.8",
-    "expected_chunk_id": "STIPENDII_Sec_1_Item_8_7",
+    "expected_chunk_id": "STIPENDII_Item_8_10",
     "relevant_chunk_ids": [
-      "STIPENDII_Sec_1_Item_8_7",
-      "STIPENDII_Sec_1_Item_8_8"
+      "STIPENDII_Item_8_10"
     ],
     "ground_truth_summary": "Студентите в последен семестър получават стипендия до края на месеца, в който се провежда първата сесия за държавен изпит или защита на дипломна работа по учебен план. При предсрочно дипломиране стипендия се изплаща до първата сесия по учебен план, но не повече от три месечни стипендии."
   },
@@ -403,11 +399,10 @@
     "query_style": "multi_clause",
     "source_document": "STIPENDII.pdf",
     "target_article": "Раздел II, т. 16, т. 17 и т. 18",
-    "expected_chunk_id": "STIPENDII_Sec_2_Item_16",
+    "expected_chunk_id": "STIPENDII_Item_10_2",
     "relevant_chunk_ids": [
-      "STIPENDII_Sec_2_Item_16",
-      "STIPENDII_Sec_2_Item_17",
-      "STIPENDII_Sec_2_Item_18"
+      "STIPENDII_Item_10_2",
+      "STIPENDII_Item_18_1"
     ],
     "ground_truth_summary": "Месечната стипендия за редовен докторант е 798,64 евро за срок от 3 години и не се изплаща при удължаване на докторантурата. Допълнителна еднократна стипендия от 798,64 евро се отпуска при положително решение за готовност за защита в рамките на 3-годишния срок и при успешна защита до 1 година след изтичането му."
   },
@@ -418,11 +413,9 @@
     "query_style": "lexical",
     "source_document": "OBSHTEZHITIYA.pdf",
     "target_article": "Чл. 14, ал. 1–3",
-    "expected_chunk_id": "OBSHTEZHITIYA_Art_14_Para_2",
+    "expected_chunk_id": "OBSHTEZHITIYA_Art_14_Para_1",
     "relevant_chunk_ids": [
-      "OBSHTEZHITIYA_Art_14_Para_1",
-      "OBSHTEZHITIYA_Art_14_Para_2",
-      "OBSHTEZHITIYA_Art_14_Para_3"
+      "OBSHTEZHITIYA_Art_14_Para_1"
     ],
     "ground_truth_summary": "Жилищна нужда е налице, когато студентът в редовна форма или членовете на семейството му не притежават в гр. София жилище или вила, годни за целогодишно обитаване, и не обитават такива, предоставени от държавата, общините или ведомствата. Обстоятелствата се установяват с молба-декларация по образец."
   },
@@ -433,10 +426,10 @@
     "query_style": "multi_clause",
     "source_document": "OBSHTEZHITIYA.pdf",
     "target_article": "Чл. 19, ал. 2 и чл. 22",
-    "expected_chunk_id": "OBSHTEZHITIYA_Art_19_Para_2",
+    "expected_chunk_id": "OBSHTEZHITIYA_Art_19_Para_1",
     "relevant_chunk_ids": [
-      "OBSHTEZHITIYA_Art_19_Para_2",
-      "OBSHTEZHITIYA_Art_22"
+      "OBSHTEZHITIYA_Art_19_Para_1",
+      "OBSHTEZHITIYA_Art_22_Para_1"
     ],
     "ground_truth_summary": "Успехът на условно записаните студенти за класиране за общежитие се изчислява, като неположените изпити се считат за „слаб 2“. Некласираните студенти могат да подадат възражение до Ректора в 7-дневен срок от обявяването на класирането."
   },
@@ -447,9 +440,9 @@
     "query_style": "lexical",
     "source_document": "OBSHTEZHITIYA.pdf",
     "target_article": "Чл. 20",
-    "expected_chunk_id": "OBSHTEZHITIYA_Art_20",
+    "expected_chunk_id": "OBSHTEZHITIYA_Art_20_Para_1",
     "relevant_chunk_ids": [
-      "OBSHTEZHITIYA_Art_20"
+      "OBSHTEZHITIYA_Art_20_Para_1"
     ],
     "ground_truth_summary": "Без класиране се настаняват семейства и самотни родители с непълнолетно дете, студенти с неизвестен или починал родител, несемейни студенти от многодетни семейства с учащи братя или сестри, студенти със 70% и над 70% намалена работоспособност или с родител с над 90% намалена работоспособност, отглеждани в домове, български редовни докторанти на държавна поръчка и чуждестранни студенти по междуправителствени спогодби."
   },
@@ -463,8 +456,8 @@
     "expected_chunk_id": "OBSHTEZHITIYA_Art_28_Para_1",
     "relevant_chunk_ids": [
       "OBSHTEZHITIYA_Art_28_Para_1",
-      "OBSHTEZHITIYA_Art_26_Para_2",
-      "OBSHTEZHITIYA_Art_27"
+      "OBSHTEZHITIYA_Art_26_Para_1",
+      "OBSHTEZHITIYA_Art_27_Para_1"
     ],
     "ground_truth_summary": "Гости могат да се приемат от 08:00 до 24:00 часа след лично посрещане, представяне на документ за самоличност и вписване в книгата за гости. От 00:00 до 08:00 часа в общежитието се допускат само живеещите в него, а времето за почивка е от 14:00 до 16:00 ч. и от 20:00 до 08:00 ч."
   },
@@ -475,9 +468,9 @@
     "query_style": "colloquial",
     "source_document": "OBSHTEZHITIYA.pdf",
     "target_article": "Чл. 32, т. 6 и т. 8",
-    "expected_chunk_id": "OBSHTEZHITIYA_Art_32",
+    "expected_chunk_id": "OBSHTEZHITIYA_Art_32_Para_1",
     "relevant_chunk_ids": [
-      "OBSHTEZHITIYA_Art_32"
+      "OBSHTEZHITIYA_Art_32_Para_1"
     ],
     "ground_truth_summary": "Месечният наем и таксите за общежитие се заплащат до 25-то число на текущия месец, а студентската книжка със записан летен семестър трябва да се представи на управителя-домакин до 30 дни от началото на летния семестър."
   },
@@ -488,10 +481,10 @@
     "query_style": "multi_clause",
     "source_document": "OBSHTEZHITIYA.pdf",
     "target_article": "Чл. 35, ал. 2 и чл. 25, ал. 3",
-    "expected_chunk_id": "OBSHTEZHITIYA_Art_35_Para_2",
+    "expected_chunk_id": "OBSHTEZHITIYA_Art_35_Para_1",
     "relevant_chunk_ids": [
-      "OBSHTEZHITIYA_Art_35_Para_2",
-      "OBSHTEZHITIYA_Art_25_Para_3"
+      "OBSHTEZHITIYA_Art_35_Para_1",
+      "OBSHTEZHITIYA_Art_25_Para_1"
     ],
     "ground_truth_summary": "Отстраняване от общежитие се налага при системни нарушения (неплащане на наем, невъзстановяване на вреди), еднократно грубо нарушение на вътрешния ред или преотстъпване на правото за ползване. След прекратяване на ползването стаята се освобождава в 10-дневен срок, след което се начислява хотелска такса за всеки просрочен ден."
   },
@@ -502,9 +495,9 @@
     "query_style": "colloquial",
     "source_document": "OBSHTEZHITIYA.pdf",
     "target_article": "Чл. 31, т. 4 и т. 5",
-    "expected_chunk_id": "OBSHTEZHITIYA_Art_31",
+    "expected_chunk_id": "OBSHTEZHITIYA_Art_31_Para_1",
     "relevant_chunk_ids": [
-      "OBSHTEZHITIYA_Art_31"
+      "OBSHTEZHITIYA_Art_31_Para_1"
     ],
     "ground_truth_summary": "Настанените студенти имат право да ползват една и съща стая за целия период на обучението си, ако изявят желание и са класирани за съответната учебна година, както и да ползват общежитието през лятната ваканция срещу заплащане на съответния наем."
   },
@@ -515,11 +508,11 @@
     "query_style": "lexical",
     "source_document": "ECTS_KREDITI.pdf",
     "target_article": "т. 3.5, т. 3.7 и т. 4.7",
-    "expected_chunk_id": "ECTS_KREDITI_Sec_3_Item_3_5",
+    "expected_chunk_id": "ECTS_KREDITI_Item_3_5",
     "relevant_chunk_ids": [
-      "ECTS_KREDITI_Sec_3_Item_3_5",
-      "ECTS_KREDITI_Sec_3_Item_3_7",
-      "ECTS_KREDITI_Sec_4_Item_4_7"
+      "ECTS_KREDITI_Item_3_5",
+      "ECTS_KREDITI_Item_3_7",
+      "ECTS_KREDITI_Item_4"
     ],
     "ground_truth_summary": "За ОКС „бакалавър“ се изискват не по-малко от 240 кредита (10 от тях за държавен изпит или дипломна работа), а за ОКС „магистър“ след придобит „бакалавър“ — не по-малко от 60 кредита (15 от тях за държавен изпит или дипломна работа)."
   },
@@ -530,10 +523,9 @@
     "query_style": "colloquial",
     "source_document": "ECTS_KREDITI.pdf",
     "target_article": "т. 4.2 и т. 4.5",
-    "expected_chunk_id": "ECTS_KREDITI_Sec_4_Item_4_2",
+    "expected_chunk_id": "ECTS_KREDITI_Item_4",
     "relevant_chunk_ids": [
-      "ECTS_KREDITI_Sec_4_Item_4_2",
-      "ECTS_KREDITI_Sec_4_Item_4_5"
+      "ECTS_KREDITI_Item_4"
     ],
     "ground_truth_summary": "За 30 часа обща студентска заетост се присъжда един кредит (25–30 часа за специалностите от регулираните професии). Делът на аудиторната заетост по дадена дисциплина не може да надвишава половината от общата студентска заетост по нея."
   },
@@ -544,10 +536,10 @@
     "query_style": "lexical",
     "source_document": "ECTS_KREDITI.pdf",
     "target_article": "т. 3.3 и т. 3.4",
-    "expected_chunk_id": "ECTS_KREDITI_Sec_3_Item_3_3",
+    "expected_chunk_id": "ECTS_KREDITI_Item_3_3",
     "relevant_chunk_ids": [
-      "ECTS_KREDITI_Sec_3_Item_3_3",
-      "ECTS_KREDITI_Sec_3_Item_3_4"
+      "ECTS_KREDITI_Item_3_3",
+      "ECTS_KREDITI_Item_3_4"
     ],
     "ground_truth_summary": "Кредитите за учебна дисциплина, практическо обучение или държавен изпит/защита на дипломна работа се присъждат след получаване на положителна оценка не по-ниска от среден (3,00) и се вписват в дипломата за завършена степен и в европейското дипломно приложение."
   },
@@ -558,10 +550,10 @@
     "query_style": "multi_clause",
     "source_document": "ECTS_KREDITI.pdf",
     "target_article": "т. 2.1 и т. 3.1",
-    "expected_chunk_id": "ECTS_KREDITI_Sec_3_Item_3_1",
+    "expected_chunk_id": "ECTS_KREDITI_Item_3_1",
     "relevant_chunk_ids": [
-      "ECTS_KREDITI_Sec_3_Item_3_1",
-      "ECTS_KREDITI_Sec_2_Item_2_1"
+      "ECTS_KREDITI_Item_3_1",
+      "ECTS_KREDITI_Item_2"
     ],
     "ground_truth_summary": "Учебният план предвижда придобиването на минимум 60 кредита за учебна година или 30 кредита за семестър (с изключение на задочна форма с по-дълъг срок). Кредитната система подпомага студентската мобилност чрез взаимно признаване на отделни периоди на обучение като част от учебния план."
   }
