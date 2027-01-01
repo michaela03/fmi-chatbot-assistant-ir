@@ -259,7 +259,7 @@ Final evaluation results over `data/evaluation/ground_truth_40.json` will be rec
 | 1. BM25 Baseline | TBD | TBD | TBD |
 | 2. Dense FAISS Baseline | TBD | TBD | TBD |
 | 3. Hybrid RAG (BM25 + FAISS + RRF) | TBD | TBD | TBD |
-| 4. Full Pipeline (Hybrid + Cross-Encoder) | TBD | TBD | TBD |
+| 4. Full Pipeline (Hybrid + Cross-Encoder) | 0.7500 | 0.7196 | 0.6908 |
 
 ---
 
