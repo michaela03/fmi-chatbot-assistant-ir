@@ -3,7 +3,7 @@ import json
 import math
 import sys
 from pathlib import Path
-from typing import Any, Dict, List
+from typing import Any
 
 # Добавяне на коренната папка на проекта към sys.path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
@@ -13,7 +13,7 @@ from src.reranker import CrossEncoderReranker
 from src.retriever import HybridRetriever
 
 
-def calculate_metrics(results: List[Dict[str, Any]]) -> Dict[str, float]:
+def calculate_metrics(results: list[dict[str, Any]]) -> dict[str, float]:
     """Изчислява основните IR метрики: Recall@3, MRR, NDCG@5."""
 
     recall_at_3 = 0.0
@@ -78,7 +78,7 @@ def run_evaluation(gt_path: Path, index_dir: Path):
             f"Липсва Ground Truth файл: {gt_path}"
         )
 
-    with open(gt_path, "r", encoding="utf-8") as f:
+    with open(gt_path, encoding="utf-8") as f:
         gt_data = json.load(f)
 
     print(f"📊 Заредени {len(gt_data)} въпроса от {gt_path}")
@@ -154,7 +154,9 @@ def run_evaluation(gt_path: Path, index_dir: Path):
     return metrics, failed_queries
 
 
-def main():
+def parse_args(args: list[str] | None = None) -> argparse.Namespace:
+    """Парсва аргументите от командния ред за евалуацията."""
+
     parser = argparse.ArgumentParser(
         description="Run IR evaluation pipeline"
     )
@@ -173,8 +175,11 @@ def main():
         help="Path to processed index directory",
     )
 
-    args = parser.parse_args()
+    return parser.parse_args(args)
 
+
+def main():
+    args = parse_args()
     run_evaluation(args.ground_truth, args.index)
 
 
