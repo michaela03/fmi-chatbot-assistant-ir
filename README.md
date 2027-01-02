@@ -15,7 +15,7 @@ PDF Regulations
   -> Reciprocal Rank Fusion (RRF) -> Top-10 candidates
   -> Second-Stage Cross-Encoder Re-ranking -> Top-3 provisions
   -> Grounded LLM Generation with Mandatory Statutory Citations
-  -> Streamlit Web UI
+  -> FastAPI Backend + React Web UI (FMI Theme)
 ```
 
 ---
@@ -70,10 +70,15 @@ fmi-chatbot-assistant-ir/
 │   │   └── .gitkeep
 │   └── evaluation/
 │       └── ground_truth_40.json   # 40 annotated benchmark queries
+├── frontend/                      # FMI React + Vite + TypeScript web UI
+│   ├── index.html
+│   ├── package.json
+│   └── src/
 ├── presentation/                  # Final IR course slides, charts, and demo screenshots
 │   └── .gitkeep
 ├── src/
 │   ├── __init__.py
+│   ├── api.py                     # FastAPI backend serving Hybrid RAG API & React build
 │   ├── config.py                  # Centralized paths and environment settings
 │   ├── parser.py                  # Hierarchical legal PDF parser (Ch/Sec/Art/Para)
 │   ├── build_index.py             # CLI pipeline to build & persist BM25 + FAISS
@@ -81,8 +86,7 @@ fmi-chatbot-assistant-ir/
 │   ├── reranker.py                # Cross-Encoder second-stage re-ranking
 │   ├── generator.py               # Grounded LLM generation with strict citations
 │   ├── evaluate.py                # Quantitative IR benchmark (Recall@3, MRR, NDCG@5)
-│   ├── query.py                   # CLI tool to test queries and retrieval modes
-│   └── app.py                     # Streamlit web application
+│   └── query.py                   # CLI tool to test queries and retrieval modes
 ├── tests/
 │   ├── __init__.py
 │   └── test_retrieval.py          # Automated unit and smoke tests
@@ -150,12 +154,15 @@ Official Sofia University "St. Kliment Ohridski" and FMI regulations stored in `
 You can use the `Makefile` shortcuts or invoke scripts directly:
 
 ```bash
-make lint          # Run ruff linter
-make format        # Auto-format code with ruff
-make test          # Run pytest suite
-make index         # Build BM25 and FAISS indexes (src/build_index.py)
-make eval          # Run 4-stage IR benchmark (src/evaluate.py)
-make run           # Launch Streamlit web app locally
+make lint              # Run ruff linter
+make format            # Auto-format code with ruff
+make test              # Run pytest suite
+make index             # Build BM25 and FAISS indexes (src/build_index.py)
+make eval              # Run 4-stage IR benchmark (src/evaluate.py)
+make frontend-install  # Install React frontend dependencies
+make frontend-build    # Build React production bundle into frontend/dist
+make frontend-dev      # Run Vite dev server (http://localhost:5173)
+make run               # Launch FastAPI backend + built React UI (http://localhost:8000)
 ```
 
 Direct CLI examples:
@@ -163,19 +170,19 @@ Direct CLI examples:
 python src/build_index.py --input-dir data/raw_regulations --output-dir data/processed
 python src/query.py "Колко изпита мога да влача за записване в трети курс?" --mode full
 python src/evaluate.py --ground-truth data/evaluation/ground_truth_40.json --index-dir data/processed
-streamlit run src/app.py
+uvicorn src.api:app --reload --port 8000
 ```
 
 ---
 
 ## Docker
 
-Build and start the Streamlit web application:
+Build and start the React + FastAPI web application:
 ```bash
 make docker-up
 # or: docker compose up --build
 ```
-The app will be available at `http://localhost:8501`.
+The app will be available at `http://localhost:8000`.
 
 Build BM25 and FAISS indexes inside Docker:
 ```bash
@@ -194,7 +201,8 @@ make docker-down
 
 GitHub Actions (`.github/workflows/ci.yml`) runs automatically on every Pull Request and push to `main`:
 - **`lint-and-test`:** `ruff check`, `py_compile`, `pytest`, and CLI `--help` smoke checks.
-- **`docker-build`:** verifies that the `Dockerfile` builds cleanly.
+- **`frontend-build`:** Node 22 `npm ci` + TypeScript & Vite production build (`frontend/`).
+- **`docker-build`:** verifies that the multi-stage React + FastAPI `Dockerfile` builds cleanly.
 
 
 ## Index Statistics (Issue #5)

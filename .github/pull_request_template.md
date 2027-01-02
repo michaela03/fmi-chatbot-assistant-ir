@@ -10,5 +10,5 @@ Closes #
 ## Verification
 - [ ] `ruff check src tests` passes locally
 - [ ] `pytest` passes locally
-- [ ] Verified changes manually (CLI / Streamlit / Docker if applicable)
+- [ ] Verified changes manually (CLI / React UI / Docker if applicable)
 - [ ] No secrets (`.env`) or binary index artifacts committed
